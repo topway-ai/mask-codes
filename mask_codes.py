@@ -96,9 +96,8 @@ def mask(video, output, rate, ranges):
     when = "+".join(f"between(n,{start},{end})" for start, end in ranges)
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-i", str(video), "-filter_complex",
-         f"[0:v:0]fps={rate},split[full][copy];"
-         f"[copy]crop=iw:trunc(ih*{TOP}/2)*2:0:0,pixelize=w=54:h=54[blocks];"
-         f"[full][blocks]overlay=0:0:enable='{when}'[out]",
+         f"[0:v:0]fps={rate},"
+         f"drawbox=0:0:iw:trunc(ih*{TOP}/2)*2:black:fill:enable='{when}'[out]",
          "-map", "[out]", "-map", "0:a?", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-movflags", "+faststart", str(output)],
         check=True,
